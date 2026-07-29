@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UltimoStore Pro - Premium E-Commerce Platform</title>
+    <link rel="stylesheet" href="stayl.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-wrapper">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-store"></i>
+                        <span>UltimoStore Pro</span>
+                    </div>
+                </div>
+                
+                <div class="nav-menu">
+                    <button class="nav-link" onclick="showSection('home')">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </button>
+                    <button class="nav-link" onclick="showSection('products')">
+                        <i class="fas fa-box"></i> Mahsulotlar
+                    </button>
+                    <button class="nav-link" onclick="showSection('about')">
+                        <i class="fas fa-info-circle"></i> Biz haqimiz
+                    </button>
+                    <button class="nav-link" onclick="showSection('contact')">
+                        <i class="fas fa-phone"></i> Aloqa
+                    </button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Qidiruv..." onkeyup="searchProducts()">
+                </div>
+
+                <div class="nav-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="admin-btn" onclick="showAdminLogin()">
+                        <i class="fas fa-lock"></i> Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <div class="header-banner" style="background-image: url('https://images.axios.com/xwP7ohs86vGcIMaTM-qF2R7w2Y4=/0x0:1280x720/1920x1080/2019/01/22/1548187228720.gif'); background-size: cover; background-position: center; background-attachment: fixed;">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <h1>🚀 UltimoStore Pro</h1>
+                <p>Eng yaxshi narxlarda premium mahsulotlar</p>
+                <button class="btn-primary" onclick="showSection('products')">
+                    <i class="fas fa-arrow-down"></i> Mahsulotlarni ko'rish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="products" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📦 Mahsulotlar Katalogi</h2>
+                <select id="sortBy" onchange="sortProducts()">
+                    <option value="latest">Eng yangi</option>
+                    <option value="price-low">Narxi: past → yuqori</option>
+                    <option value="price-high">Narxi: yuqori → past</option>
+                </select>
+            </div>
+
+            <div id="searchResults" class="search-results"></div>
+            <div id="productsList" class="products-grid"></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+        <div class="container">
+            <h2>Biz haqimiz</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>UltimoStore Pro - Raqobaviy Onlayn Do'kon</h3>
+                    <p>Biz 2020 yildan beri eng yaxshi sifatli mahsulotlarni sifat va arzon narxlarda yetkazib beramiz. Bizning maqsad - har bir mijozga eng yaxshi xizmatni berish.</p>
+                    <p>✅ 10,000+ Mahsulot<br>✅ 98% Mijoz Qanoatligi<br>✅ 24/7 Qo'llab-quvvatlash<br>✅ Tez Yetkazib Berish</p>
+                </div>
+
+                <div class="team-section">
+                    <h3>👥 Bizning Jamoa</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Rasuljon Odamov</h4>
+                            <p class="position">Direktori</p>
+                            <p class="contact">📱 +998 99 123 45 67</p>
+                            <p class="contact">📧 rasuljon@ultimostore.uz</p>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <h4>Farruh Operatori</h4>
+                            <p class="position">Asosiy Operator</p>
+                            <p class="contact">📱 +998 99 234 56 78</p>
+                            <p class="contact">📧 farruh@ultimostore.uz</p>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <h4>Dilora Operatori</h4>
+                            <p class="position">Operator</p>
+                            <p class="contact">📱 +998 99 345 67 89</p>
+                            <p class="contact">📧 dilora@ultimostore.uz</p>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4>Miroj Momeri</h4>
+                            <p class="position">Manager</p>
+                            <p class="contact">📱 +998 99 456 78 90</p>
+                            <p class="contact">📧 miroj@ultimostore.uz</p>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4>Zarina Menejersi</h4>
+                            <p class="position">Manager</p>
+                            <p class="contact">📱 +998 99 567 89 01</p>
+                            <p class="contact">📧 zarina@ultimostore.uz</p>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4>Sherzod Boshliq</h4>
+                            <p class="position">Senior Manager</p>
+                            <p class="contact">📱 +998 99 678 90 12</p>
+                            <p class="contact">📧 sherzod@ultimostore.uz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+        <div class="container">
+            <h2>Aloqa</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Biz bilan bog'laning</h3>
+                    <p><strong>📞 Telefon:</strong> +998 99 123 45 67</p>
+                    <p><strong>📧 Email:</strong> info@ultimostore.uz</p>
+                    <p><strong>📍 Manzil:</strong> Tashkent, Sharifjon ko'chasi</p>
+                    <p><strong>🕐 Ish vaqti:</strong> 24/7</p>
+                </div>
+
+                <form class="contact-form" onsubmit="sendMessage(event)">
+                    <input type="text" placeholder="Ismingiz" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Xabar" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Jo'natish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar hidden">
+        <div class="cart-header">
+            <h2>🛒 Karzinka</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Jami:</strong>
+                <span id="totalPrice">0 so'm</span>
+            </div>
+            <button class="btn-primary" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> To'lov qilish
+            </button>
+            <button class="btn-secondary" onclick="toggleCart()">
+                <i class="fas fa-arrow-left"></i> Davom etish
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminLogin()">&times;</span>
+            <h2>🔐 Admin Panel Login</h2>
+            <input type="password" id="adminPassword" placeholder="Admin parolini kiriting" 
+                   onkeypress="if(event.key==='Enter') checkAdminPassword()">
+            <button onclick="checkAdminPassword()" class="btn-primary">Kirish</button>
+            <p id="adminError" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>⚙️ Admin Dashboard</h2>
+                <button onclick="logoutAdmin()" class="btn-secondary">Chiqish</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminTab('products')">
+                    <i class="fas fa-box"></i> Mahsulotlar
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('orders')">
+                    <i class="fas fa-receipt"></i> Buyurtmalar
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('search')">
+                    <i class="fas fa-search"></i> Buyurtma Qidiruvi
+                </button>
+                <button class="admin-tab" onclick="showAdminTab('analytics')">
+                    <i class="fas fa-chart-bar"></i> Statistika
+                </button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="admin-tab-content active">
+                <h3>Mahsulotlarni Boshqarish</h3>
+                <div class="admin-form">
+                    <input type="text" id="productName" placeholder="Mahsulot nomi">
+                    <textarea id="productDescription" placeholder="Tavsifi" rows="2"></textarea>
+                    <input type="number" id="productPrice" placeholder="Narxi" min="0">
+                    <input type="text" id="productImage" placeholder="Rasm URL">
+                    <button onclick="addProduct()" class="btn-primary">
+                        <i class="fas fa-plus"></i> Qo'shish
+                    </button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nomi</th>
+                            <th>Narxi</th>
+                            <th>Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductList"></tbody>
+                </table>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="admin-tab-content">
+                <h3>Barcha Buyurtmalar</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Mijoz Ismi</th>
+                            <th>Telefon</th>
+                            <th>Manzil</th>
+                            <th>Summa</th>
+                            <th>Sana</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrdersList"></tbody>
+                </table>
+            </div>
+
+            <!-- Search Tab -->
+            <div id="search-tab" class="admin-tab-content">
+                <h3>🔍 Buyurtmani ID yoki Ism bo'yicha Qidirish</h3>
+                <div class="search-box">
+                    <input type="text" id="searchOrderInput" placeholder="ID raqam yoki Ismni kiriting..." 
+                           onkeyup="searchOrder()">
+                </div>
+                <div id="searchOrderResults" class="search-results"></div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="admin-tab-content">
+                <h3>📊 Statistika</h3>
+                <div class="analytics-grid">
+                    <div class="stat-box">
+                        <h4>Jami Buyurtmalar</h4>
+                        <p id="statOrders" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Jami Daromad</h4>
+                        <p id="statRevenue" class="stat-number">0 so'm</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Jami Mahsulotlar</h4>
+                        <p id="statProducts" class="stat-number">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>💳 Buyurtmani Tasdiqla</h2>
+            <form onsubmit="processOrder(event)" class="checkout-form">
+                <h3>Shaxsiy Ma'lumotlar</h3>
+                <input type="text" placeholder="To'liq ismi" required>
+                <input type="tel" placeholder="Telefon raqami" required>
+                <input type="email" placeholder="Email" required>
+
+                <h3>Yetkazib Berish Manzili</h3>
+                <textarea placeholder="Manzil" rows="3" required></textarea>
+
+                <h3>To'lov Usuli</h3>
+                <select required>
+                    <option>Naqd pul (Yetkazish vaqtida)</option>
+                    <option>Plastik karta</option>
+                    <option>Bank o'tkazma</option>
+                </select>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-check"></i> Tasdiqla
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastMessage" class="toast hidden"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 UltimoStore Pro - Barcha huquqlar himoyalangan</p>
+            <p>📞 +998 99 123 45 67 | 📧 info@ultimostore.uz | 🕐 24/7</p>
+        </div>
+    </footer>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
